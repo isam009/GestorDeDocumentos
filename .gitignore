@@ -1,0 +1,9 @@
+# SQL Server files
+*.mdf
+*.ldf
+*.bak
+*.bacpac
+
+# Local secrets
+.env
+secrets.json

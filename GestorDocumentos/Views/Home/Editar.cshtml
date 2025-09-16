@@ -1,0 +1,94 @@
+﻿@model GestorDocumentos.Models.DocumentoClienteViewModel
+@{
+    ViewData["Title"] = "Editar Cliente";
+}
+
+<h1 class="text-center">Gestor de Documentos de Clientes</h1>
+
+<div class="row">
+    <div class="offset-12">
+        <div class="card border">
+            <div class="card-header bg-dark">
+                <h3 class="text-white"><strong>Editar Cliente</strong></h3>
+            </div>
+            <div class="card-body">
+
+                <form asp-action="Editar" method="POST" enctype="multipart/form-data">
+
+                    <!--ID del usuario como campo oculto *-->
+                    <input type="hidden" asp-for="Cliente.IdCliente" />
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="mb-3">
+                        <label asp-for="Cliente.Nombre" class="form-label"></label>
+                        <input asp-for="Cliente.Nombre" class="form-control" placeholder="Ingresa el nombre" />
+                        <span asp-validation-for="Cliente.Nombre" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Cliente.Direccion" class="form-label"></label>
+                        <input asp-for="Cliente.Direccion" class="form-control" placeholder="Ingresa la direccion" />
+                        <span asp-validation-for="Cliente.Direccion" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Cliente.Telefono" class="form-label"></label>
+                        <input asp-for="Cliente.Telefono" class="form-control" placeholder="Ingresa el teléfono" />
+                        <span asp-validation-for="Cliente.Telefono" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Cliente.Celular" class="form-label"></label>
+                        <input asp-for="Cliente.Celular" class="form-control" placeholder="Ingresa el celular" />
+                        <span asp-validation-for="Cliente.Celular" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Cliente.Sexo" class="form-label"></label>
+                        <br />
+                        @foreach (var gender in Model.Cliente.Sexos)
+                        {
+                            <input type="radio" asp-for="Cliente.Sexo" value="@gender" class="form-check-input" />
+                            <label class="form-check-label" for="radioDefault1">
+                                @gender
+                            </label>
+
+                            <br />
+                        }
+                        <span asp-validation-for="Cliente.Sexo" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Cliente.Estado" class="form-label"></label>
+                        <br />
+                        @foreach (var state in Model.Cliente.Estados)
+                        {
+                            <input type="radio" asp-for="Cliente.Estado" value="@state" class="form-check-input" />
+                            <label class="form-check-label" for="radioDefault1">
+                                @state
+                            </label>
+
+                            <br />
+                        }
+                        <span asp-validation-for="Cliente.Estado" class="text-danger"></span>
+                    </div>
+                    <br />
+                    <div class="mb-3">
+                        <label class="form-label">Añadir Archivo</label>
+                        <div class="input-group mb-3">
+                            <input asp-for="ArchivoPdf" type="file" accept="application/pdf" class="form-control" id="pdfFile" />
+                            <span asp-validation-for="ArchivoPdf" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning" id="uploadBtn"><i class="bi bi bi-pencil"></i> Editar Cliente</button>
+                        <a asp-action="Index" asp-controller="Home" class="btn btn-secondary">
+                            <i class="bi bi-arrow-return-left"></i> Volver
+                        </a>
+                    </div>
+                </form>                
+            </div>
+        </div>
+    </div>
+</div>

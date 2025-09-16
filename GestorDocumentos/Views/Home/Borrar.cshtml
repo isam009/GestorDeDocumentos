@@ -1,0 +1,75 @@
+﻿@model GestorDocumentos.Models.DocumentoClienteViewModel
+@{
+    ViewData["Title"] = "Borrar Cliente";
+}
+
+<h1 class="text-center">Gestor de Documentos de Clientes</h1>
+
+<div class="row">
+    <div class="offset-12">
+        <div class="card border">
+            <div class="card-header bg-dark">
+                <h3 class="text-white"><strong>Borrar Cliente</strong></h3>
+            </div>
+            <div class="card-body">
+
+                <form asp-action="Borrar">
+
+                    <!--ID del usuario como campo oculto *-->
+                    <input type="hidden" asp-for="Cliente.IdCliente" />
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="mb-3">
+                        <label asp-for="Cliente.Nombre" class="form-label"></label>
+                        <input asp-for="Cliente.Nombre" class="form-control" readonly />
+                        <span asp-validation-for="Cliente.Nombre" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Cliente.Direccion" class="form-label"></label>
+                        <input asp-for="Cliente.Direccion" class="form-control" readonly />
+                        <span asp-validation-for="Cliente.Direccion" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Cliente.Telefono" class="form-label"></label>
+                        <input asp-for="Cliente.Telefono" class="form-control" readonly />
+                        <span asp-validation-for="Cliente.Telefono" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Cliente.Celular" class="form-label"></label>
+                        <input asp-for="Cliente.Celular" class="form-control" readonly />
+                        <span asp-validation-for="Cliente.Celular" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Cliente.Sexo" class="form-label"></label>
+                        <input asp-for="Cliente.Sexo" class="form-control" readonly />
+                        <span asp-validation-for="Cliente.Sexo" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Cliente.Estado" class="form-label"></label>
+                        <input asp-for="Cliente.Estado" class="form-control" readonly />
+                        <span asp-validation-for="Cliente.Estado" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Cliente.FechaCreacion" class="form-label"></label>
+                        <input asp-for="Cliente.FechaCreacion" class="form-control" readonly />
+                        <span asp-validation-for="Cliente.FechaCreacion" class="text-danger"></span>
+                    </div>
+                    
+                    <br />
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger" id="uploadBtn"><i class="bi bi-eraser"></i> Borrar Cliente</button>
+                        <a asp-action="Index" asp-controller="Home" class="btn btn-secondary">
+                            <i class="bi bi-arrow-return-left"></i> Volver
+                        </a>
+                    </div>
+                </form>                
+            </div>
+        </div>
+    </div>
+</div>

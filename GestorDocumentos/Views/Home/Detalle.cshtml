@@ -1,0 +1,73 @@
+﻿@model GestorDocumentos.Models.DocumentoClienteViewModel
+@{
+    ViewData["Title"] = "Detalle Cliente";
+}
+
+<h1 class="text-center">Gestor de Documentos de Clientes</h1>
+
+<div class="row">
+    <div class="offset-12">
+        <div class="card border">
+            <div class="card-header bg-dark">
+                <h3 class="text-white"><strong>Detalle Cliente</strong></h3>
+            </div>
+            <div class="card-body">
+
+                @* Mostrar mensajes de validación generales *@
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger">
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    </div>
+                }
+
+                <ul class="list-group">
+                    <li class="list-group-item">
+                        <strong>Nombre: </strong>
+                        @Html.DisplayFor(m => m.Cliente.Nombre)
+                        @Html.ValidationMessageFor(m => m.Cliente.Nombre, "", new { @class = "text-danger" })
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Dirección: </strong>
+                        @Html.DisplayFor(m => m.Cliente.Direccion)
+                        @Html.ValidationMessageFor(m => m.Cliente.Direccion, "", new { @class = "text-danger" })
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Teléfono: </strong>
+                        @Html.DisplayFor(m => m.Cliente.Telefono)
+                        @Html.ValidationMessageFor(m => m.Cliente.Telefono, "", new { @class = "text-danger" })
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Celular: </strong>
+                        @Html.DisplayFor(m => m.Cliente.Celular)
+                        @Html.ValidationMessageFor(m => m.Cliente.Celular, "", new { @class = "text-danger" })
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Sexo: </strong>
+                        @Html.DisplayFor(m => m.Cliente.Sexo)
+                        @Html.ValidationMessageFor(m => m.Cliente.Sexo, "", new { @class = "text-danger" })
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Estado: </strong>
+                        @Html.DisplayFor(m => m.Cliente.Estado)
+                        @Html.ValidationMessageFor(m => m.Cliente.Estado, "", new { @class = "text-danger" })
+                    </li>
+                    <li class="list-group-item">
+                        <strong>Fecha: </strong>
+                        @Html.DisplayFor(m => m.Cliente.FechaCreacion)
+                        @Html.ValidationMessageFor(m => m.Cliente.FechaCreacion, "", new { @class = "text-danger" })
+                    </li>
+                </ul>
+
+                <div class="d-grid gap-2">
+                    <a class="btn btn-primary" asp-action="VerDocumentos" asp-route-id="@Model.Cliente.IdCliente">
+                        <i class="bi bi-file-earmark-pdf-fill"></i> Ver Documentos
+                    </a>
+                    <a asp-action="Index" asp-controller="Home" class="btn btn-secondary">
+                        <i class="bi bi-arrow-return-left"></i> Volver
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
